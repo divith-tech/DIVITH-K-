@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased overflow-hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Nature-Tech Animated Background */
+.bg-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 20% 30%, #064e3b 0%, transparent 40%),
+              radial-gradient(circle at 80% 70%, #1e1b4b 0%, transparent 40%),
+              radial-gradient(circle at 50% 50%, #020617 0%, #020617 100%);
+  overflow: hidden;
+}
+
+.bg-immersive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+/* Organic Flowing Shapes */
+.organic-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: drift 20s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10%, 15%) scale(1.1); }
+  66% { transform: translate(-5%, 10%) scale(0.9); }
+}
+
+/* Fireflies / Particles */
+.particle {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: particle-float 10s infinite linear;
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+/* Glassmorphism Refined */
+.glass-panel {
+  @apply bg-slate-900/30 backdrop-blur-3xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] transition-all duration-500;
+}
+
+.glass-card:hover {
+  @apply bg-white/10 border-white/20 shadow-[0_0_30px_rgba(16,185,129,0.1)];
+  transform: translateY(-4px);
+}
+
+@layer utilities {
+  /* Neon Glows */
+  .glow-emerald {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    @apply border-emerald-500/30;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    @apply border-blue-500/30;
+  }
+}
+
+/* Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10, 10);
+  opacity: 0;
+  transition: transform .5s, opacity 1s;
+}
+
+.ripple:active::after {
+  transform: scale(0, 0);
+  opacity: .3;
+  transition: 0s;
+}
+
+/* Tabs */
+.tabs {
+  @apply flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10;
+}
+
+.tab {
+  @apply px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-500 cursor-pointer font-display;
+  @apply text-slate-500 hover:text-slate-300;
+}
+
+.tab.active {
+  @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.tab-content {
+  @apply hidden;
+}
+
+.tab-content.active {
+  @apply flex flex-col flex-1;
+  animation: fade-in 0.7s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+.text-gradient-nature {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-400 font-display;
+}
+
+/* Gooey Filter */
+.gooey-filter {
+  filter: url('#goo');
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
+
+/* Search Bar Floating */
+.floating-search {
+  @apply fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-2xl z-50 px-4;
+}
+
+.search-container {
+  @apply rounded-3xl flex items-center p-2 pr-4 gap-3 shadow-2xl;
+}
+
+.search-input {
+  @apply flex-1 bg-transparent border-none outline-none text-slate-200 py-3 px-4 text-sm placeholder:text-slate-500;
+}
